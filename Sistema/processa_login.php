@@ -1,33 +1,35 @@
+
 <?php
-    session_start();
+    session_start();    
     include_once 'conexao.php';
-
-    $email = $_POST['email'];  
+    
+    $email = $_POST['email'];
     $senha = $_POST['senha'];
-
-    $consulta = 'SELECT * FROM usuarios WHERE email = :email AND senha = :senha';
+    
+    $consulta = "SELECT * FROM usuarios WHERE email = :email AND senha = :senha";
+    
     $stmt = $pdo->prepare($consulta);
-
-    $stmt->bindParam(':senha', $senha);
+    
+    // Vincula os parâmetros
     $stmt->bindParam(':email', $email);
-
+    $stmt->bindParam(':senha', $senha);
+    
+    // Executa a consulta
     $stmt->execute();
+
+    // Obtém o número de registros encontrados
     $registros = $stmt->rowCount();
-
-    $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    var_dump($resultado);   
-
-    if($registros > 0){
+    
+    // Obtém o resultado
+    $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    
+    if($registros == 1){
         $_SESSION['id'] = $resultado['id'];
         $_SESSION['nome'] = $resultado['nome'];
         $_SESSION['email'] = $resultado['email'];
         header('Location: restrita.php');
-
-    } 
-    else {
-        header('location: index.php');
-    }   
-
-
+    }else{        
+        header('Location: index.php');
+    }
 ?>

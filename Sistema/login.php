@@ -6,11 +6,10 @@
     <title>Login</title>
 </head>
 <body>
-    <form action="Processa_login.php" method="post">
-        Email: <input type="text" name="email" id=""><br>
-        Senha: <input type="text" name="senha" id=""><br>
-
-        <input type="submit" value="LOGAR">
+    <form action="processa_login.php" method="post">
+        email: <input type="email" name="email" id=""><br>
+        senha: <input type="password" name="senha" id=""><br>
+        <input type="submit" value="Logar">
     </form>
 </body>
 </html>
